@@ -1,0 +1,489 @@
+/* Tema: biru tinta dengan aksen stabilo kuning */
+/*
+ * Stylesheet utama aplikasi bimbel "Rumah Ilmu" (public/css/app.css).
+ * Palet warna:
+ *   --biru   : #2f45c5 (warna aksen utama / biru tinta)
+ *   --tinta  : #172047 (teks utama & latar navy)
+ *   --kuning : #ffd84d (aksen stabilo kuning)
+ * Daftar bagian:
+ *   1. Variabel & gaya dasar (tipografi, tautan, nav dasar)
+ *   2. Hero section & kartu program belajar
+ *   3. Kartu konten (.sheet), tombol, form, dan tabel
+ *   4. Tombol tampilkan/sembunyikan password (.password-box)
+ *   5. Header utama pengunjung/siswa (.site-nav)
+ *   6. Footer (.site-footer), tombol kontak melayang & ke atas
+ *   7. Aturan cetak (@media print)
+ *   8. Halaman Tentang, Galeri, Blog, dan Kontak
+ *   9. Header khusus panel admin (.admin-nav)
+ */
+:root {
+    --biru: #2f45c5;
+    --tinta: #172047;
+    --kuning: #ffd84d;
+}
+
+body {
+    font-family: Lexend, sans-serif;
+    color: var(--tinta);
+    background: #f3f5fd;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--biru);
+    text-decoration: none;
+}
+
+h1,
+h2 {
+    font-weight: 700;
+}
+
+h1 {
+    margin-bottom: 1.25rem;
+}
+
+nav {
+    background: #fff;
+    border-radius: 999px;
+    margin-top: 12px;
+    padding-inline: 24px !important;
+    box-shadow: 0 6px 20px #2f45c51a;
+}
+
+.hero {
+    background: linear-gradient(120deg, var(--tinta), var(--biru));
+    color: #fff;
+    border-radius: 24px;
+    padding: clamp(2rem, 7vw, 5rem);
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+.hero .btn-primary {
+    background: var(--kuning);
+    border-color: var(--kuning);
+    color: var(--tinta);
+}
+
+.hero-foto {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 4px solid var(--kuning);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+    display: block;
+}
+
+.program-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.program-foto {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.program-body {
+    padding: 1.25rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.program-badge {
+    align-self: flex-start;
+    background: var(--kuning);
+    color: var(--tinta);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+}
+
+.sheet {
+    background: #fff;
+    border-radius: 18px;
+    border-top: 6px solid var(--kuning);
+    padding: 1.5rem;
+    height: 100%;
+    box-shadow: 0 8px 24px #17204714;
+}
+
+.sheet-sm {
+    max-width: 420px;
+}
+
+.sheet-md {
+    max-width: 480px;
+}
+
+.sheet-lg {
+    max-width: 520px;
+}
+
+.col-md-4 .sheet {
+    transition: transform .2s, box-shadow .2s;
+}
+
+.col-md-4 .sheet:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px #2f45c533;
+}
+
+.btn {
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--biru);
+    --bs-btn-border-color: var(--biru);
+    --bs-btn-hover-bg: var(--tinta);
+    padding-inline: 1.25rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: 12px;
+    margin-top: 4px;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #e8ecfd;
+}
+
+@media (max-width: 576px) {
+    nav {
+        border-radius: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .col-md-4 .sheet {
+        transition: none;
+    }
+}
+
+/* Tombol mata di kanan input password */
+.password-box {
+    display: block;
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 3rem;
+}
+
+.password-box button {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-40%);
+    border: 0;
+    background: none;
+    color: #66708f;
+    display: flex;
+    padding: 4px;
+}
+
+/* Header merah muda dengan tombol pendaftaran oranye */
+/* Header utama navy untuk pengunjung/siswa dengan tombol pendaftaran oranye */
+html {
+    scroll-behavior: smooth;
+}
+
+.site-nav {
+    background: #172047;
+    margin: 0;
+    border-radius: 0;
+    padding: 0 !important;
+    box-shadow: 0 4px 14px #dc397240;
+}
+
+.site-nav a {
+    color: #fff;
+    font-weight: 700;
+}
+
+.site-nav a:hover {
+    color: #ffe08a;
+}
+
+.site-nav .brand {
+    font-size: 1.8rem;
+    line-height: 1.1;
+}
+
+.site-nav .brand span {
+    font-weight: 400;
+}
+
+.site-nav .brand small {
+    display: block;
+    font-size: .7rem;
+    font-weight: 400;
+}
+
+.site-nav .btn-daftar {
+    background: linear-gradient(90deg, #ffc94d, #ff8a2b);
+    padding: .6rem 1.5rem;
+    border-radius: 999px;
+}
+
+/* Footer */
+.site-footer {
+    background: linear-gradient(90deg, var(--tinta), var(--biru));
+    color: #fff;
+}
+
+.site-footer a {
+    color: #fff;
+}
+
+.site-footer a:hover {
+    color: #ffe08a;
+}
+
+.site-footer .brand {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.site-footer .brand span {
+    font-weight: 400;
+}
+
+.site-footer .brand small {
+    display: block;
+    font-size: .75rem;
+    font-weight: 400;
+}
+
+.site-footer h2 {
+    font-size: 1.4rem;
+}
+
+.site-footer h2::after {
+    content: "";
+    display: block;
+    width: 54px;
+    height: 6px;
+    border-radius: 6px;
+    background: var(--kuning);
+    margin: 12px auto;
+}
+
+.ikon {
+    display: inline-flex;
+    width: 52px;
+    height: 52px;
+    margin: 4px;
+    border-radius: 50%;
+    background: #fff;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: background-color .2s, color .2s, transform .2s;
+}
+
+.site-footer .ikon {
+    color: var(--biru);
+}
+
+.site-footer .ikon:hover {
+    background: var(--kuning);
+    color: var(--tinta);
+    transform: translateY(-2px);
+}
+
+.site-footer .kartu {
+    background: #fff;
+    color: #222;
+    border-radius: 10px;
+    padding: .5rem .8rem;
+}
+
+.kartu b {
+    display: block;
+    color: var(--biru);
+}
+
+.melayang {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    display: grid;
+    gap: 10px;
+    z-index: 20;
+}
+
+.melayang-wa {
+    background: #25d366;
+}
+
+.melayang-tel {
+    background: #22aeea;
+}
+
+.melayang a,
+.ke-atas {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: #fff;
+}
+
+.ke-atas {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #ff8f2b;
+    z-index: 20;
+}
+
+.ke-atas:hover {
+    color: #fff;
+}
+
+/* Menu header yang sedang aktif */
+.site-nav a.aktif {
+    color: #ffe08a;
+    border-bottom: 3px solid #ffe08a;
+}
+
+/* Saat dicetak, hanya tiket yang tampil */
+@media print {
+
+    .site-nav,
+    .site-footer,
+    .melayang,
+    .ke-atas,
+    .btn {
+        display: none !important;
+    }
+}
+
+/* Galeri dan halaman kontak */
+.foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.bulat {
+    flex: 0 0 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--biru);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.peta {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    border: 0;
+    border-radius: 14px;
+}
+
+/* Blog */
+.tanggal {
+    color: #dc3972;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+article summary {
+    color: #dc3972;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+article .foto {
+    aspect-ratio: 1;
+}
+
+/* Galeri: lima kolom rapat, dua kolom di HP */
+.galeri {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.galeri img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .galeri {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Header khusus admin */
+.admin-nav {
+    background: #111827;
+    border-bottom: 4px solid #ffd84d;
+    border-radius: 0;
+    margin: 0;
+    padding: 0 !important;
+}
+
+.admin-nav a {
+    color: #d1d5db;
+    padding: .45rem .9rem;
+    border-radius: 8px;
+}
+
+.admin-nav a:hover,
+.admin-nav a.aktif {
+    background: #374151;
+    color: #fff;
+}
+
+.admin-nav .admin-brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.3rem;
+    padding-left: 0;
+}
+
+.admin-nav .admin-brand:hover {
+    background: none;
+}
+
+.admin-brand span {
+    background: #ffd84d;
+    color: #111827;
+    font-size: .7rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    vertical-align: middle;
+}
