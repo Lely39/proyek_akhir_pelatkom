@@ -3,36 +3,67 @@
 @section('content')
 @switch($halaman)
     @case('tentang')
-    <h1>Tentang Kami</h1>
-    <div class="sheet mb-4">
-        <p>Rumah Ilmu adalah bimbingan belajar untuk siswa SD, SMP, dan SMA. Kami membantu siswa memahami pelajaran sekolah dengan cara yang sederhana, bertahap, dan menyenangkan.</p>
-        <p>Di Rumah Ilmu, siswa dapat bertanya dengan nyaman, berlatih soal secara rutin, dan membangun rasa percaya diri untuk menghadapi ujian.</p>
-        <a class="btn btn-primary" href="{{ route('catalog') }}">Lihat program belajar</a>
+    @php
+        // Data pengajar. Foto disimpan di public/images/pengajar
+        $pengajar = [
+            ['nama' => 'Anisa', 'bidang' => 'Calistung dan Tematik SD', 'foto' => 'pengajar1.jpg'],
+            ['nama' => 'Aisyah', 'bidang' => 'Matematika SMP', 'foto' => 'pengajar2.jpg'],
+            ['nama' => 'Putri', 'bidang' => 'Persiapan UTBK SMA', 'foto' => 'pengajar3.jpg'],
+        ];
+        // Foto profil, memakai hero-bimbel.jpg jika tentang.jpg belum ada
+        $fotoProfil = file_exists(public_path('images/tentang.jpg')) ? 'images/tentang.jpg' : 'images/hero-bimbel.jpg';
+    @endphp
+
+    {{-- Pita judul --}}
+    <div class="lebar-penuh pita pita-atas">
+        <div class="container">
+            <small class="label">TENTANG KAMI</small>
+            <h1>Rumah Ilmu, Teman Belajar Anak</h1>
+            <p>Les untuk siswa SD, SMP, dan SMA.</p>
+            <a class="btn btn-warning fw-bold" href="{{ route('register') }}">Daftar sekarang</a>
+        </div>
     </div>
 
-    <h2>Tenaga Pengajar</h2>
-    {{-- GANTI dengan data pengajar asli. Foto disimpan di public/images/pengajar --}}
-    @php
-        $pengajar = [
-            ['nama' => '[anisa]', 'bidang' => 'Calistung dan Tematik SD', 'foto' => 'pengajar1.jpg'],
-            ['nama' => '[aisyah]', 'bidang' => 'Matematika SMP', 'foto' => 'pengajar2.jpg'],
-            ['nama' => '[putri]', 'bidang' => 'Persiapan UTBK SMA', 'foto' => 'pengajar3.jpg'],
-        ];
-    @endphp
-    <div class="row g-3">
-        @foreach ($pengajar as $guru)
-            <div class="col-md-4">
-                <div class="sheet text-center">
-                    <img class="foto mb-3" src="{{ asset('images/pengajar/' . $guru['foto']) }}" alt="Foto {{ $guru['nama'] }}">
-                    <h3 class="h5">{{ $guru['nama'] }}</h3>
-                    <p class="mb-0">{{ $guru['bidang'] }}</p>
-                </div>
-            </div>
-        @endforeach
+    {{-- Profil --}}
+    <div class="row g-4 align-items-center my-4">
+        <div class="col-md-6"><img class="img-fluid rounded" src="{{ asset($fotoProfil) }}" alt="Kegiatan belajar di Rumah Ilmu"></div>
+        <div class="col-md-6">
+            <h2>Rumah <span class="stabilo">Ilmu</span></h2>
+            <p>Rumah Ilmu adalah bimbingan belajar untuk siswa SD, SMP, dan SMA. Kami membantu siswa memahami pelajaran sekolah secara bertahap.</p>
+            <p>Siswa dapat bertanya dengan nyaman, berlatih soal secara rutin, dan membangun rasa percaya diri.</p>
+        </div>
     </div>
+    <p class="text-center mb-5">Ingin tahu jadwal dan biayanya? <a href="{{ route('catalog') }}">Lihat program belajar</a>.</p>
+
+    {{-- Pengajar, bisa digeser --}}
+    <section id="pengajar" class="lebar-penuh area-pengajar">
+        <div class="container text-center">
+            <small class="label">TENAGA PENDIDIK</small>
+            <h2>Pengajar yang mendampingi belajar siswa</h2>
+            <div id="geser-pengajar" class="carousel slide mt-4" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    @foreach ($pengajar as $guru)
+                        <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
+                            <div class="kartu-guru">
+                                <img src="{{ asset('images/pengajar/' . $guru['foto']) }}" alt="Foto {{ $guru['nama'] }}">
+                                <h3 class="h5 mt-3">{{ $guru['nama'] }}</h3>
+                                <p class="mb-0">{{ $guru['bidang'] }}</p>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#geser-pengajar" data-bs-slide="prev" aria-label="Sebelumnya"><span class="carousel-control-prev-icon"></span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#geser-pengajar" data-bs-slide="next" aria-label="Berikutnya"><span class="carousel-control-next-icon"></span></button>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @break
     @case('galeri')
-    <h1>Galeri</h1>
+    <div class="lebar-penuh pita pita-atas tema-halaman">
+        <div class="container"><small class="label">GALERI</small><h1>Galeri</h1></div>
+    </div>
     {{-- Semua foto jpg, jpeg, png, webp di public/images/galeri tampil otomatis --}}
     <div class="galeri">
         @forelse (glob(public_path('images/galeri/*.{jpg,JPG,jpeg,png,webp}'), GLOB_BRACE) as $foto)
@@ -45,7 +76,9 @@
     </div>
     @break
     @case('blog')
-    <h1>Blog Rumah Ilmu</h1>
+    <div class="lebar-penuh pita pita-atas tema-halaman">
+        <div class="container"><small class="label">BLOG</small><h1>Blog Rumah Ilmu</h1></div>
+    </div>
     {{-- Tambah artikel: salin satu blok di array $artikel. Foto di public/images/blog --}}
     @php
         $artikel = [
@@ -84,7 +117,7 @@
     @endphp
 
     @foreach ($artikel as $post)
-        <article class="sheet row g-3 mx-0 mb-3">
+        <article class="artikel row g-3 mx-0 mb-4">
             <div class="col-sm-3">
                 <img class="foto" src="{{ asset('images/blog/' . $post['foto']) }}" alt="{{ $post['judul'] }}">
             </div>
@@ -104,16 +137,18 @@
     @break
     @case('kontak')
         @php
-            // GANTI dengan data bimbel kamu
+            // Data kontak bimbel
             $telepon = '0838-2031-0695';
             $wa = '6283820310695';
             $alamat = 'Semarang, Jawa Tengah';
         @endphp
-        <section class="hero mb-5">
-            <p class="mb-1">HUBUNGI KAMI</p>
-            <h1>Konsultasikan dengan Bimbel Cerdas</h1>
-            <a class="btn btn-primary" href="{{ route('register') }}">Daftar Sekarang</a>
-        </section>
+        <div class="lebar-penuh pita pita-atas tema-halaman">
+            <div class="container">
+                <small class="label">HUBUNGI KAMI</small>
+                <h1>Konsultasikan dengan Rumah Ilmu</h1>
+                <a class="btn btn-warning fw-bold" href="{{ route('register') }}">Daftar Sekarang</a>
+            </div>
+        </div>
         <div class="row g-4 mb-5">
             <div class="col-md-6">
                 <h2>Kontak Kami</h2>

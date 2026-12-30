@@ -7,3 +7,24 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+.site-nav a.btn-warning, .site-nav a.btn-warning:hover { color: #172047; }
+.site-nav a.btn-outline-light:hover { color: #172047; }
+
+/* ===== Penyegaran tampilan (hapus blok ini untuk kembali) ===== */
+.site-nav { box-shadow: none; }
+.site-nav .btn-daftar { background: var(--kuning); color: var(--tinta); }
+.site-nav .btn-daftar:hover { background: #ffe58a; color: var(--tinta); }
+
+.hero { background: none; color: var(--tinta); border-radius: 0; padding: 2rem 0; }
+.hero h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.2; }
+.hero p { font-size: 1.15rem; max-width: 34rem; }
+.hero .btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    background: var(--biru);
+    border-color: var(--biru);
+    color: #fff;
+}
+.hero .btn-primary:hover { background: var(--tinta); border-color: var(--tinta); }
+

@@ -16,7 +16,6 @@ class DatabaseSeeder extends Seeder
             ['Calistung Ceria', 'SD', 'Senin & Rabu, 15.00', 250000],
             ['Matematika Intensif', 'SMP', 'Selasa & Kamis, 16.00', 350000],
             ['Persiapan UTBK', 'SMA', 'Sabtu, 09.00', 600000],
-            ['Persiapan CPNS', 'SMA', 'Sabtu, 09.00', 600000],
         ];
         foreach ($programs as [$nama, $jenjang, $jadwal, $harga]) {
             Program::create(compact('nama', 'jenjang', 'jadwal', 'harga') + [

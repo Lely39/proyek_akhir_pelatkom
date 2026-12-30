@@ -2,7 +2,7 @@
 {{-- Footer: alamat, media sosial, kontak, dan tombol melayang --}}
 @php
     // GANTI dengan data bimbel kamu
-    $alamat = '[Alamat lengkap bimbel]';
+    $alamat = '[Semarang]';
     $telepon = '0838-2031-0695';
     $whatsapp = '6283820310695'; // awali 62, tanpa spasi
     $sosial = ['facebook' => '#', 'twitter-x' => '#', 'instagram' => '#', 'youtube' => '#'];
@@ -26,7 +26,7 @@
         </div>
         <div class="border-top py-4">
             &copy; {{ date('Y') }} Rumah ilmu. All Rights Reserved.
-            @guest <a href="{{ route('admin.login') }}">Login admin</a> @endguest
+            
         </div>
     </div>
 </footer>

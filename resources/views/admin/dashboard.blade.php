@@ -1,7 +1,35 @@
 @extends('layouts.app')
 @section('content')
 <h1>Dashboard admin</h1>
-<p>Program: <b>{{ $totalProgram }}</b>. Pesanan: <b>{{ $bookings->count() }}</b>. Pendapatan lunas: <b>Rp{{ number_format($pendapatan, 0, ',', '.') }}</b></p>
+{{-- Kartu ringkasan: label => [jumlah, ikon, warna] --}}
+@php
+    $kartu = [
+        'Total pesanan'       => [$bookings->count(), 'cart-check', '#2f45c5'],
+        'Menunggu konfirmasi' => [$bookings->where('status', 'menunggu')->count(), 'hourglass-split', '#e69500'],
+        'Pesanan diterima'    => [$bookings->where('status', 'diterima')->count(), 'check-circle', '#1f9d55'],
+        'Pesanan ditolak'     => [$bookings->where('status', 'ditolak')->count(), 'x-circle', '#d9364c'],
+        'Pesanan dibatalkan'  => [$bookings->where('status', 'dibatalkan')->count(), 'slash-circle', '#6b7280'],
+        'Cek pembayaran'      => [$bookings->where('status_bayar', 'menunggu')->count(), 'wallet2', '#8b5cf6'],
+        'Jumlah program'      => [$totalProgram, 'journal-text', '#0e8fa8'],
+        'Pendapatan lunas'    => ['Rp' . number_format($pendapatan, 0, ',', '.'), 'cash-stack', '#15803d'],
+    ];
+@endphp
+
+<div class="row g-3 mb-4">
+    @foreach ($kartu as $label => [$jumlah, $ikon, $warna])
+        <div class="col-6 col-lg-3">
+            <div class="stat" style="border-left-color: {{ $warna }}">
+                <i class="bi bi-{{ $ikon }}" style="color: {{ $warna }}"></i>
+                <div>
+                    <small>{{ $label }}</small>
+                    <strong>{{ $jumlah }}</strong>
+                </div>
+            </div>
+        </div>
+    @endforeach
+</div>
+
+<h2 class="h4">Daftar pesanan</h2>
 <div class="sheet table-responsive"><table class="table datatable">
     <thead><tr><th>Siswa</th><th>No. HP</th><th>Program</th><th>Mulai</th><th>Status</th><th>Aksi</th><th>Pembayaran</th></tr></thead>
     <tbody>
@@ -41,6 +69,7 @@
 </ul>
 {{-- Rekap mingguan: grafik dan tabel --}}
 <h2 class="h4 mt-5">Rekap mingguan</h2>
+<a class="btn btn-primary mb-3" href="{{ route('admin.rekap.cetak') }}" target="_blank">Cetak PDF</a>
 <div class="sheet mb-4">
     <canvas id="grafik-pesanan" height="100"></canvas>
 </div>

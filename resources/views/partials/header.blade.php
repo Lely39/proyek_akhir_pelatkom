@@ -34,8 +34,10 @@
             @auth
                 <a href="{{ route('booking.index') }}">Pesanan saya</a>
                 <form method="post" action="{{ route('logout') }}">@csrf<button class="btn btn-sm btn-outline-light">Keluar</button></form>
-            @else
-                <a href="{{ route('login') }}">Masuk</a>
+                        @else
+                {{-- Login siswa dan login admin dipisah --}}
+                <a class="btn btn-sm btn-outline-light" href="{{ route('login') }}">Login</a>
+                <a class="btn btn-sm btn-warning" href="{{ route('admin.login') }}">Admin</a>
                 <a class="btn-daftar" href="{{ route('register') }}">Pendaftaran</a>
             @endauth
         </div>

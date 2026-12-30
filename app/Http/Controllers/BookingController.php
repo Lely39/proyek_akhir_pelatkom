@@ -2,13 +2,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\{Booking, Program};
-use App\Services\TicketPdf;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 /** Pemesanan user dan pengelolaan pesanan oleh admin. */
 class BookingController extends Controller
 {
+    /** Menampilkan form reservasi. */
     public function create(Program $program)
     {
         return view('booking.form', compact('program'));
@@ -41,19 +42,14 @@ class BookingController extends Controller
         return view('booking.tiket', compact('booking'));
     }
 
-    /** Mengunduh tiket reservasi dalam bentuk PDF, hanya untuk pemiliknya. */
+    /** Mengunduh tiket dalam bentuk PDF, hanya untuk pemiliknya. */
     public function tiketPdf(Request $request, Booking $booking)
     {
         abort_unless($booking->user_id === $request->user()->id, 403);
-        $booking->loadMissing('program', 'user');
-
         $nomor = 'BC-' . str_pad($booking->id, 4, '0', STR_PAD_LEFT);
-        $pdf = (new TicketPdf())->generate($booking, $nomor);
 
-        return response($pdf, 200, [
-            'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="tiket-' . $nomor . '.pdf"',
-        ]);
+        return Pdf::loadView('pdf.tiket', compact('booking', 'nomor'))
+            ->download("tiket-$nomor.pdf");
     }
 
     /** Form ubah reservasi. */
@@ -82,6 +78,45 @@ class BookingController extends Controller
         return redirect()->route('booking.index')->with('success', 'Pesanan dibatalkan.');
     }
 
+    /** Daftar pesanan milik user. */
+    public function index(Request $request)
+    {
+        $bookings = Booking::with('program')
+            ->where('user_id', $request->user()->id)
+            ->where('status', '!=', 'dibatalkan')
+            ->latest()
+            ->get();
+        return view('booking.riwayat', compact('bookings'));
+    }
+
+    /** Dashboard admin. */
+    public function dashboard()
+    {
+        return view('admin.dashboard', [
+            'riwayat' => $this->bacaRiwayat(),
+            'rekap' => $this->rekapMingguan(),
+            'bookings' => Booking::with('user', 'program')->latest()->get(),
+            'totalProgram' => Program::count(),
+            'pendapatan' => Booking::where('status_bayar', 'lunas')->sum('harga'),
+        ]);
+    }
+
+    /** Mengunduh rekap mingguan dalam bentuk PDF. */
+    public function cetakRekap()
+    {
+        return Pdf::loadView('pdf.rekap', ['rekap' => $this->rekapMingguan()])
+            ->download('rekap-' . now()->format('Y-m-d') . '.pdf');
+    }
+
+    /** Admin menerima atau menolak pesanan. */
+    public function updateStatus(Request $request, Booking $booking)
+    {
+        // Status hanya bisa diputuskan sekali
+        abort_unless($booking->status === 'menunggu', 422);
+        $booking->update($request->validate(['status' => 'required|in:diterima,ditolak']));
+        return back()->with('success', 'Status pesanan diperbarui.');
+    }
+
     /** Hanya pemilik, dan hanya selama pesanan masih menunggu. */
     private function pastikanBisaDiubah(Request $request, Booking $booking): void
     {
@@ -94,46 +129,12 @@ class BookingController extends Controller
     {
         return $request->validate([
             'tanggal_mulai' => 'required|date|after_or_equal:today',
-            'waktu' => 'required|in:09:00,13:00,15:00,16:00,17.00',
+            'waktu' => 'required|in:09:00,13:00,15:00,16:00,17:00',
             'nama_pemesan' => 'required|max:100',
             'asal_sekolah' => 'required|max:100',
             'alamat' => 'required|max:255',
             'no_hp' => 'required|digits_between:10,15',
         ]);
-    }
-
-    public function index(Request $request)
-    {
-        $bookings = Booking::with('program')
-            ->where('user_id', $request->user()->id)
-            ->where('status', '!=', 'dibatalkan')
-            ->latest()
-            ->get();
-        return view('booking.riwayat', compact('bookings'));
-    }
-
-    public function dashboard()
-    {
-        return view('admin.dashboard', [
-            'riwayat' => $this->bacaRiwayat(),
-            'rekap' => $this->rekapMingguan(),
-            'bookings' => Booking::with('user', 'program')->latest()->get(),
-            'totalProgram' => Program::count(),
-            'pendapatan' => Booking::where('status_bayar', 'lunas')->sum('harga'),
-        ]);
-    }
-    /** Halaman laporan rekap mingguan yang siap dicetak ke PDF. */
-    public function cetakRekap()
-    {
-        return view('admin.rekap', ['rekap' => $this->rekapMingguan()]);
-    }
-
-    public function updateStatus(Request $request, Booking $booking)
-    {
-        // Status hanya bisa diputuskan sekali
-        abort_unless($booking->status === 'menunggu', 422);
-        $booking->update($request->validate(['status' => 'required|in:diterima,ditolak']));
-        return back()->with('success', 'Status pesanan diperbarui.');
     }
 
     /** Akses file: menambahkan satu baris ke file riwayat. */
@@ -151,27 +152,28 @@ class BookingController extends Controller
         }
         return array_slice(array_reverse(explode("\n", trim($isi))), 0, 5);
     }
+
     /** Merekap pesanan 8 minggu terakhir berdasarkan tanggal pemesanan. */
-private function rekapMingguan(): array
-{
-    $mulai = now()->startOfWeek()->subWeeks(7);
-    $pesanan = Booking::where('created_at', '>=', $mulai)->get();
+    private function rekapMingguan(): array
+    {
+        $mulai = now()->startOfWeek()->subWeeks(7);
+        $pesanan = Booking::where('created_at', '>=', $mulai)->get();
 
-    $rekap = [];
-    for ($i = 0; $i < 8; $i++) {
-        $awal = $mulai->copy()->addWeeks($i);
-        $akhir = $awal->copy()->endOfWeek();
-        $minggu = $pesanan->whereBetween('created_at', [$awal, $akhir]);
+        $rekap = [];
+        for ($i = 0; $i < 8; $i++) {
+            $awal = $mulai->copy()->addWeeks($i);
+            $akhir = $awal->copy()->endOfWeek();
+            $minggu = $pesanan->whereBetween('created_at', [$awal, $akhir]);
 
-        $rekap[] = [
-            'label' => $awal->format('d/m') . ' - ' . $akhir->format('d/m'),
-            'total' => $minggu->count(),
-            'diterima' => $minggu->where('status', 'diterima')->count(),
-            'batal' => $minggu->whereIn('status', ['ditolak', 'dibatalkan'])->count(),
-            'pendapatan' => $minggu->where('status_bayar', 'lunas')->sum('harga'),
-        ];
+            $rekap[] = [
+                'label' => $awal->format('d/m') . ' - ' . $akhir->format('d/m'),
+                'total' => $minggu->count(),
+                'diterima' => $minggu->where('status', 'diterima')->count(),
+                'batal' => $minggu->whereIn('status', ['ditolak', 'dibatalkan'])->count(),
+                'pendapatan' => $minggu->where('status_bayar', 'lunas')->sum('harga'),
+            ];
+        }
+
+        return $rekap;
     }
-
-    return $rekap;
-}
 }

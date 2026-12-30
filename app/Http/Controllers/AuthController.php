@@ -13,17 +13,21 @@ class AuthController extends Controller
         return view('auth.login', ['isAdmin' => $request->routeIs('admin.login')]);
     }
 
+        /** Login dipisah: form admin hanya menerima admin, form user hanya menerima user. */
     public function login(Request $request)
     {
         $data = $request->validate(['email' => 'required|email', 'password' => 'required']);
 
-        if (!Auth::attempt($data)) {
-            return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
+        // Role ditentukan oleh form yang dipakai
+        $role = $request->input('sebagai') === 'admin' ? 'admin' : 'user';
+
+        // Email, password, dan role harus cocok dengan database
+        if (!Auth::attempt($data + ['role' => $role])) {
+            return back()->withErrors(['email' => 'Email, password, atau jenis akun salah.'])->onlyInput('email');
         }
         $request->session()->regenerate();
 
-        // Arahkan sesuai role
-        return redirect()->route($request->user()->role === 'admin' ? 'admin.dashboard' : 'catalog');
+        return redirect()->route($role === 'admin' ? 'admin.dashboard' : 'catalog');
     }
 
     public function register(Request $request)

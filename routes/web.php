@@ -47,6 +47,7 @@ Route::middleware('auth')->group(function () {
         Route::patch('/pesanan/{booking}', [BookingController::class, 'updateStatus'])->name('booking.status');
         Route::get('/pembayaran/{booking}/bukti', [PaymentController::class, 'proof'])->name('payment.proof');
         Route::patch('/pembayaran/{booking}', [PaymentController::class, 'verify'])->name('payment.verify');
+        Route::get('/rekap/cetak', [BookingController::class, 'cetakRekap'])->name('rekap.cetak');
         Route::resource('programs', ProgramController::class)->except('show');
     });
 });

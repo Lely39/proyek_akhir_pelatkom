@@ -487,3 +487,72 @@ article .foto {
     border-radius: 6px;
     vertical-align: middle;
 }
+
+    /* Kartu ringkasan dashboard admin */
+    .stat { display: flex; align-items: center; gap: 14px; height: 100%; background: #fff; border-left: 6px solid; border-radius: 12px; padding: 1rem; box-shadow: 0 4px 14px #17204714; }
+    .stat i { font-size: 2rem; }
+    .stat small { display: block; color: #6b7280; }
+    .stat strong { display: block; font-size: 1.5rem; }
+
+    /* ===== Halaman Home ===== */
+body:has(#banner) { overflow-x: hidden; background: #fff; } /* hanya di Home */
+.lebar-penuh { width: 100vw; margin-left: calc(50% - 50vw); }
+
+/* Banner geser */
+#banner { margin-top: -1.5rem; }
+.slide-isi { min-height: 440px; display: flex; align-items: center; color: #fff; background-size: cover; background-position: center; }
+.slide-isi h1 { max-width: 520px; font-size: clamp(2rem, 4vw, 3.2rem); }
+
+/* Kartu keunggulan */
+.keunggulan { position: relative; z-index: 5; margin-top: -3rem; }
+.kotak { height: 100%; background: #fff; text-align: center; padding: 1.25rem; border-radius: 8px; box-shadow: 0 4px 16px #17204726; }
+.kotak i { font-size: 2.2rem; color: #2f45c5; }
+.kotak h2 { font-size: 1.05rem; margin: .5rem 0; }
+.kotak p { font-size: .9rem; margin: 0; }
+
+/* Profil */
+.stabilo { background: #ffffff; padding: 0 6px; }
+
+/* Pita judul bergelombang */
+.pita { background: #172047; color: #fff; padding-top: 2.5rem; padding-bottom: 4.5rem; margin-bottom: 1.5rem; position: relative; }
+.pita::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 30px; background: radial-gradient(circle at 50% 100%, #fff 29px, transparent 30px) 0 0 / 60px 30px repeat-x; }
+
+/* Kartu program */
+.program { height: 100%; overflow: hidden; border-radius: 8px; border-bottom: 5px solid #ffd84d; box-shadow: 0 4px 16px #17204726; }
+.program img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* ===== Halaman Tentang Kami ===== */
+body:has(#pengajar) { overflow-x: hidden; background: #fff; }
+.pita-atas { margin-top: -1.5rem; }
+.label { color: #ffd84d; font-weight: 700; }
+.area-pengajar { background: #f3f5fd; padding: 3rem 0; margin-bottom: -1.5rem; }
+.area-pengajar .label { color: #2f45c5; }
+.kartu-guru { max-width: 360px; margin: 0 auto; background: #fff; padding: 1rem; border-radius: 8px; box-shadow: 0 4px 16px #17204726; }
+.kartu-guru img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 8px; }
+.area-pengajar .carousel-control-prev-icon, .area-pengajar .carousel-control-next-icon { background-color: #172047; border-radius: 50%; padding: 1.1rem; }
+
+/* ===== Halaman Program Belajar ===== */
+body:has(#katalog) { overflow-x: hidden; background: #fff; }
+.pita-atas { margin-top: -1.5rem; }
+.label { color: #ffd84d; font-weight: 700; }
+.paket, .syarat { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 16px #17204733; background: #172047; color: #fff; text-align: center; }
+.paket img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 5px solid #ffd84d; }
+.paket h2 { background: #f3f5fd; color: #172047; font-size: 1.15rem; margin: 0; padding: .8rem; }
+.paket-isi { flex: 1; padding: 1rem 1.25rem; font-size: .95rem; }
+.paket-isi hr { width: 54px; height: 3px; margin: 1rem auto; opacity: 1; color: #ffd84d; }
+.paket-harga { font-weight: 700; font-size: 1.1rem; color: #ffd84d; margin: 0; }
+.paket-tombol { display: block; margin-top: auto; background: #ffd84d; color: #172047; font-weight: 700; padding: .75rem; }
+a.paket-tombol:hover { background: #ffe58a; color: #172047; }
+.syarat h2 { font-size: 1.3rem; background: #2f45c5; margin: 0; padding: 1.25rem; }
+.syarat ul { text-align: left; padding: 1.25rem 1.25rem 1.25rem 2.25rem; }
+.syarat li { margin-bottom: .5rem; }
+
+/* ===== Galeri, Blog, Kontak ===== */
+body:has(.tema-halaman) { overflow-x: hidden; background: #fff; }
+.pita-atas { margin-top: -1.5rem; }
+.label { color: #ffd84d; font-weight: 700; }
+.artikel { background: #fff; padding: 1rem 0; border-radius: 8px; border-bottom: 5px solid #ffd84d; box-shadow: 0 4px 16px #17204726; }
+.artikel .tanggal, .artikel summary { color: #2f45c5; }
+.form-kontak { background: #172047; color: #fff; padding: 1.5rem; border-radius: 8px; }
+.form-kontak .form-control { border-radius: 8px; }
+

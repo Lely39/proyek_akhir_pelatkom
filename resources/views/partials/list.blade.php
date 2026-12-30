@@ -1,28 +1,48 @@
-{{-- Daftar program, dipakai di Home dan katalog --}}
-<div class="row g-3">
+{{-- Kartu program les, dipakai di halaman Program Belajar --}}
+<div class="row g-4">
 @forelse ($programs as $program)
     @php
-        $gambarProgram = match (strtoupper($program->jenjang)) {
-            'SD' => 'program-sd.jpg',
-            'SMP' => 'program-smp.jpg',
-            'SMA' => 'program-sma.jpg',
-            default => 'hero-bimbel.jpg',
-        };
+        // Foto sesuai jenjang, memakai hero-bimbel.jpg jika belum ada
+        $foto = 'images/program-' . strtolower($program->jenjang) . '.jpg';
+        $foto = file_exists(public_path($foto)) ? $foto : 'images/hero-bimbel.jpg';
+        $sisa = $program->sisaKuota();
     @endphp
-    <div class="col-md-4"><div class="sheet program-card">
-        <img class="program-foto" src="{{ asset('images/' . $gambarProgram) }}" alt="Program {{ $program->nama }} jenjang {{ $program->jenjang }}" loading="lazy">
-        <div class="program-body">
-            <span class="program-badge">Jenjang {{ $program->jenjang }}</span>
-            <h2 class="h5 mt-2">{{ $program->nama }}</h2>
-            <p>{{ $program->jadwal }}<br>Sisa kursi: {{ $program->sisaKuota() }}</p>
-            <p>{{ $program->deskripsi }}</p>
-            <p class="fw-bold mt-auto">Rp{{ number_format($program->harga, 0, ',', '.') }}</p>
-            @if (auth()->user()?->role !== 'admin' && $program->sisaKuota() > 0)
-                <a class="btn btn-primary" href="{{ route('booking.create', $program) }}">Pesan les</a>
+    <div class="col-md-6 col-lg-4">
+        <div class="paket">
+            <img src="{{ asset($foto) }}" alt="Program {{ $program->nama }}" loading="lazy">
+            <h2>{{ $program->nama }}</h2>
+            <div class="paket-isi">
+                <p>{{ $program->deskripsi }}</p>
+                <hr>
+                <p class="mb-1">Jenjang {{ $program->jenjang }}, {{ $program->jadwal }}</p>
+                <p class="mb-1">Sisa {{ $sisa }} kursi</p>
+                <p class="paket-harga">Rp{{ number_format($program->harga, 0, ',', '.') }} per bulan</p>
+            </div>
+            @if ($sisa === 0)
+                <span class="paket-tombol">Kelas penuh</span>
+            @elseif (auth()->user()?->role !== 'admin')
+                <a class="paket-tombol" href="{{ route('booking.create', $program) }}">
+                    <i class="bi bi-arrow-right-circle-fill"></i> Daftar sekarang
+                </a>
             @endif
         </div>
-    </div></div>
+    </div>
 @empty
     <p>Belum ada program.</p>
 @endforelse
+
+    {{-- Kartu tambahan: syarat dan ketentuan --}}
+    <div class="col-md-6 col-lg-4">
+        <div class="syarat">
+            <h2>Syarat dan Ketentuan</h2>
+            <ul>
+                <li>Siswa memiliki akun sebelum memesan.</li>
+                <li>Data diri diisi dengan benar.</li>
+                <li>Pesanan menunggu persetujuan admin.</li>
+                <li>Pembayaran dilakukan setelah pesanan diterima.</li>
+                <li>Pesanan dapat diubah atau dibatalkan selama masih menunggu.</li>
+            </ul>
+            <a class="paket-tombol" href="{{ route('kontak') }}">Tanya admin</a>
+        </div>
+    </div>
 </div>
